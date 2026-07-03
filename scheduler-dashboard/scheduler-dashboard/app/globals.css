@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Norwester is a free display font (not on Google Fonts).
+   Drop norwester.woff2 into /public/fonts — Oswald covers the gap otherwise. */
+@font-face {
+  font-family: "Norwester";
+  src: url("/fonts/norwester.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root { color-scheme: dark; }
+
+body {
+  @apply bg-ink text-fg font-body antialiased;
+  background-image:
+    radial-gradient(1200px 500px at 70% -10%, rgba(56, 189, 248, 0.06), transparent 60%),
+    radial-gradient(800px 400px at 0% 110%, rgba(14, 165, 233, 0.05), transparent 60%);
+}
+
+::selection { @apply bg-pulse/30; }
+
+*:focus-visible {
+  @apply outline-none ring-2 ring-pulse ring-offset-2 ring-offset-ink;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* thin styled scrollbar for the terminal + tables */
+.scroll-thin::-webkit-scrollbar { height: 8px; width: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { @apply bg-line rounded; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }

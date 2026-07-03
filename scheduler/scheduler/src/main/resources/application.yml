@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://ep-bitter-voice-atbwn82w-pooler.c-9.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+    username: neondb_owner
+    password: npg_g7ytZuWovX6F
+    hikari:
+      maximum-pool-size: 20
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+# Worker/engine tuning. Every loop interval is configurable.
+scheduler:
+  concurrency: 8             # max jobs this worker runs at once
+  batch-size: 10             # max jobs claimed per poll per queue
+  poll-ms: 500               # how often to poll for claimable jobs
+  heartbeat-ms: 5000         # heartbeat + lease-renewal cadence
+  lease-seconds: 30          # visibility timeout; must exceed heartbeat-ms
+  shutdown-grace-seconds: 25
+  promote-ms: 1000           # scheduled -> queued sweep
+  reap-ms: 5000              # expired-lease -> queued sweep
+  scheduler-ms: 1000         # cron/recurring materialization sweep
+  metrics-broadcast-ms: 2000 # ws snapshot cadence
+
+logging:
+  level:
+    ai.codity.scheduler: INFO
