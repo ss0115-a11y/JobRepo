@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:postgresql://ep-bitter-voice-atbwn82w-pooler.c-9.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
-    username: neondb_owner
-    password: npg_g7ytZuWovX6F
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://ep-bitter-voice-atbwn82w-pooler.c-9.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require}
+    username: ${SPRING_DATASOURCE_USERNAME:neondb_owner}
+    password: ${SPRING_DATASOURCE_PASSWORD:npg_g7ytZuWovX6F}
     hikari:
       maximum-pool-size: 20
   flyway:
@@ -10,7 +10,7 @@ spring:
     locations: classpath:db/migration
 
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 # Worker/engine tuning. Every loop interval is configurable.
 scheduler:
